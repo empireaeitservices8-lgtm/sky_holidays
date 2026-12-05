@@ -17,10 +17,10 @@ const CONTACT = {
 
 const QUICK_LINKS = [
   { label: "Home", href: "/" },
-  { label: "Destinations", href: "/#destinations" },
-  { label: "Flights", href: "/#flights" },
+  { label: "Holidays", href: "/DestinationPage" },
+  { label: "Visa", href: "/ServicesPage" },
   { label: "Traveler Stories", href: "/#stories" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Contact", href: "/contact" },
 ] as const;
 
 const POLICY_LINKS = [
