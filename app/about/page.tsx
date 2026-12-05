@@ -83,7 +83,7 @@ const PLACES = [
   { name: "Sahara Desert, Morocco", src: u("photo-1509316785289-025f5b846b35", 600), x: 23, y: 66, r: 2 },
   { name: "Bali, Indonesia", src: u("photo-1537996194471-e657df975ab4", 600), x: 42, y: 68, r: -3 },
   { name: "Queenstown, New Zealand", src: u("photo-1507699622108-4be3abd695ad", 600), x: 80, y: 67, r: 3 },
-  { name: "Lake Bled, Slovenia", src: u("photo-1561042122-f7c1b5e8bd1b", 600), x: 61, y: 64, r: -2 },
+  { name: "Lake Bled, Slovenia", src:"/images/lake.jpg", x: 61, y: 64, r: -2 },
 ];
 
 const EASE = [0.22, 1, 0.36, 1] as const;
