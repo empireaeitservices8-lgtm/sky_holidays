@@ -194,7 +194,7 @@ const destinations: Destination[] = [
 /*  Config                                                                    */
 /* -------------------------------------------------------------------------- */
 
-const AUTOPLAY_MS = 5000; // time before auto-advancing
+const AUTOPLAY_MS = 2000; // time before auto-advancing
 const TRANSITION_MS = 1000; // card -> full screen expansion
 const TEXT_OUT_MS = 320; // how long the old text takes to leave
 const TEXT_SWAP_MS = 420; // swap only after the old text is fully gone
