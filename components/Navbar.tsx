@@ -13,8 +13,8 @@ const BRAND = "Globe Express"; // used as the logo's alt text
 const LOGO_SRC = "/images/logo/whitetext.png"; // white-text logo (turned black automatically on light backgrounds)
 const NAV_LINKS = [
     { label: "Home", href: "/" },
-    { label: "Destinations", href: "/DestinationPage" },
-    { label: "Services", href: "/ServicesPage" },
+    { label: "Holidays", href: "/DestinationPage" },
+    { label: "Global Visa", href: "/ServicesPage" },
     { label: "About Us", href: "/about" },
     { label: "Contact us", href: "/contact" },
 ] as const;

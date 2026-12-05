@@ -10,6 +10,7 @@ import {
   useSyncExternalStore,
   type CSSProperties,
 } from "react";
+import Link from "next/link";
 import { Bebas_Neue, Inter } from "next/font/google";
 import Icon from "./Icon";
 // import Navbar from "./Navbar";
@@ -24,14 +25,15 @@ const inter = Inter({ subsets: ["latin"], display: "swap" });
 /* -------------------------------------------------------------------------- */
 /*  Data                                                                      */
 /*  To use your own images later, drop them in /public/destinations and       */
-/*  change `image` and `thumb` to e.g. "/destinations/saint-antonien.jpg".    */
+/*  change `photo` to e.g. "/destinations/thailand.jpg".                      */
+/*  Set `href` to a real route once that destination page exists.             */
 /* -------------------------------------------------------------------------- */
 
 interface Destination {
   id: string;
   /** Small label above the title and on the card */
   location: string;
-  /** Full name, used on the cards */
+  /** Short name, used on the cards */
   name: string;
   /** Big hero title, split into two lines */
   titleLines: [string, string];
@@ -42,66 +44,149 @@ interface Destination {
   thumb: string;
   /** Shown behind the image if it fails to load */
   fallback: string;
+  /** Destination / enquiry page. Leave undefined until the page exists. */
+  href?: string;
 }
 
 const unsplash = (photoId: string, width: number) =>
   `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=${width}&q=80`;
 
+/** Builds both image sizes from one Unsplash photo id */
+const photo = (photoId: string) => ({
+  image: unsplash(photoId, 1920),
+  thumb: unsplash(photoId, 500),
+});
+
 const destinations: Destination[] = [
   {
-    id: "saint-antonien",
-    location: "Switzerland Alps",
-    name: "Saint Antönien",
-    titleLines: ["Saint", "Antönien"],
+    id: "thailand",
+    location: "Southeast Asia",
+    name: "Thailand",
+    titleLines: ["Thai", "land"],
     description:
-      "Mountain adventure above the clouds. Ride high alpine trails, cross green valleys and sleep in quiet villages beneath the peaks.",
-    image: unsplash("photo-1464822759023-fed622ff2c3b", 1920),
-    thumb: unsplash("photo-1464822759023-fed622ff2c3b", 500),
-    fallback: "linear-gradient(135deg,#2f4b3a,#101b16)",
+      "Island beaches, golden temples and lively night markets. Experience the warm hospitality and rich flavours of Thailand.",
+    ...photo("photo-1528181304800-259b08848526"),
+    fallback: "linear-gradient(135deg,#2b8a9a,#0e2f36)",
   },
   {
-    id: "nagano",
-    location: "Japan Alps",
-    name: "Nagano Prefecture",
-    titleLines: ["Nagano", "Prefecture"],
+    id: "vietnam",
+    location: "Southeast Asia",
+    name: "Vietnam",
+    titleLines: ["Viet", "nam"],
     description:
-      "Hot springs, snow monkeys and misty mountain valleys. Slow down in the heart of Japan and soak in the winter calm.",
-    image: unsplash("photo-1493976040374-85c8e12f0c0e", 1920),
-    thumb: unsplash("photo-1493976040374-85c8e12f0c0e", 500),
+      "Limestone bays, lantern-lit old towns and terraced hills. Discover a country of striking scenery and timeless culture.",
+    ...photo("photo-1528127269322-539801943592"),
+    fallback: "linear-gradient(135deg,#3f7d6e,#10261f)",
+  },
+  {
+    id: "bali",
+    location: "Indonesia",
+    name: "Bali",
+    titleLines: ["Bali", "Island"],
+    description:
+      "Rice terraces, sea temples and relaxed beach days. Unwind on the Island of the Gods at your own pace.",
+    ...photo("photo-1537996194471-e657df975ab4"),
+    fallback: "linear-gradient(135deg,#3c8d6a,#10301f)",
+  },
+  {
+    id: "hong-kong-macau",
+    location: "China · Hong Kong & Macau",
+    name: "Hong Kong & Macau",
+    titleLines: ["Hong Kong", "& Macau"],
+    description:
+      "Glittering harbour skylines, historic streets and renowned food. Two vibrant cities, one memorable journey.",
+    ...photo("photo-1536599018102-9f803c140fc1"),
+    fallback: "linear-gradient(135deg,#46506b,#12141f)",
+  },
+  {
+    id: "japan",
+    location: "East Asia",
+    name: "Japan",
+    titleLines: ["Japan", "Journeys"],
+    description:
+      "Ancient shrines, cherry blossoms and modern cities. Travel from Tokyo to Kyoto and see tradition and innovation side by side.",
+    ...photo("photo-1493976040374-85c8e12f0c0e"),
     fallback: "linear-gradient(135deg,#5b7a8c,#1c2a33)",
   },
   {
-    id: "marrakech",
-    location: "Sahara Desert · Morocco",
-    name: "Marrakech Merzouga",
-    titleLines: ["Marrakech", "Merzouga"],
+    id: "australia",
+    location: "Oceania",
+    name: "Australia",
+    titleLines: ["Aus", "tralia"],
     description:
-      "Golden dunes, camel caravans and starry desert camps. Travel from the lively souks of Marrakech to the edge of the Sahara.",
-    image: unsplash("photo-1509316785289-025f5b846b35", 1920),
-    thumb: unsplash("photo-1509316785289-025f5b846b35", 500),
-    fallback: "linear-gradient(135deg,#c98f68,#6b3f27)",
+      "Iconic harbours, coastal drives and unique wildlife. Explore a vast country of open landscapes and sunny cities.",
+    ...photo("photo-1523482580672-f109ba8cb9be"),
+    fallback: "linear-gradient(135deg,#2f7fb0,#0f2a3d)",
   },
   {
-    id: "yosemite",
-    location: "Sierra Nevada · USA",
-    name: "Yosemite National Park",
-    titleLines: ["Yosemite", "National Park"],
+    id: "georgia",
+    location: "Caucasus · Europe & Asia",
+    name: "Georgia",
+    titleLines: ["Georgia", "Caucasus"],
     description:
-      "Granite cliffs, giant waterfalls and ancient sequoias. Hike to the viewpoints that made Yosemite famous around the world.",
-    image: unsplash("photo-1469474968028-56623f02e42e", 1920),
-    thumb: unsplash("photo-1469474968028-56623f02e42e", 500),
-    fallback: "linear-gradient(135deg,#59666b,#1a2022)",
+      "Mountain villages, historic old towns and celebrated wine country. A welcoming destination at the crossroads of two continents.",
+    ...photo("photo-1565008576549-57569a49371d"),
+    fallback: "linear-gradient(135deg,#6b5a46,#201a12)",
   },
   {
-    id: "los-angeles-beach",
-    location: "California · USA",
-    name: "Los Angeles Beach",
-    titleLines: ["Los Angeles", "Beach"],
+    id: "switzerland",
+    location: "Swiss Alps · Europe",
+    name: "Switzerland",
+    titleLines: ["Swiss", "Alps"],
     description:
-      "Sunny coastline, surf breaks and golden sunsets. Spend your days on the sand and your evenings on the pier.",
-    image: unsplash("photo-1507525428034-b723cf961d3e", 1920),
-    thumb: unsplash("photo-1507525428034-b723cf961d3e", 500),
-    fallback: "linear-gradient(135deg,#3a7ca5,#12303f)",
+      "Snow-capped peaks, clear lakes and scenic railways. Enjoy mountain views and charming alpine towns in every season.",
+    ...photo("photo-1530122037265-a5f1f91d3b99"),
+    fallback: "linear-gradient(135deg,#2f4b3a,#101b16)",
+  },
+  {
+    id: "paris",
+    location: "France · Europe",
+    name: "Paris",
+    titleLines: ["Paris", "France"],
+    description:
+      "Elegant boulevards, world-class museums and café terraces. See the Eiffel Tower and the city's timeless romance.",
+    ...photo("photo-1502602898657-3e91760cbb34"),
+    fallback: "linear-gradient(135deg,#7a6a8c,#1f1a26)",
+  },
+  {
+    id: "rome",
+    location: "Italy · Europe",
+    name: "Rome",
+    titleLines: ["Rome", "Italy"],
+    description:
+      "Ancient ruins, grand piazzas and authentic Italian cuisine. Walk through thousands of years of history in the Eternal City.",
+    ...photo("photo-1552832230-c0197dd311b5"),
+    fallback: "linear-gradient(135deg,#b07a4f,#3a2412)",
+  },
+  {
+    id: "venice",
+    location: "Italy · Europe",
+    name: "Venice",
+    titleLines: ["Venice", "Italy"],
+    description:
+      "Quiet canals, historic bridges and gondola rides. Explore one of the most unique cities in the world.",
+    ...photo("photo-1514890547357-a9ee288728e0"),
+    fallback: "linear-gradient(135deg,#a8684f,#33170f)",
+  },
+  {
+    id: "times-square",
+    location: "New York · USA",
+    name: "Times Square",
+    titleLines: ["Times Square", "New York"],
+    description:
+      "Bright lights, Broadway theatres and non-stop energy. Feel the pulse of New York in its most famous square.",
+    ...photo("photo-1534430480872-3498386e7856"),
+    fallback: "linear-gradient(135deg,#8a3b4f,#1f0f16)",
+  },
+  {
+    id: "maasai-mara",
+    location: "Kenya · Africa",
+    name: "Maasai Mara",
+    titleLines: ["Maasai Mara", "National Reserve"],
+    description:
+      "Open savannah, big-cat sightings and the great migration. Go on a guided safari in one of Africa's best-known reserves.",
+    ...photo("photo-1516426122078-c23e76319801"),
+    fallback: "linear-gradient(135deg,#b98a3f,#3a2a0f)",
   },
 ];
 
@@ -109,7 +194,7 @@ const destinations: Destination[] = [
 /*  Config                                                                    */
 /* -------------------------------------------------------------------------- */
 
-const AUTOPLAY_MS = 1000; // time before auto-advancing
+const AUTOPLAY_MS = 5000; // time before auto-advancing
 const TRANSITION_MS = 1000; // card -> full screen expansion
 const TEXT_OUT_MS = 320; // how long the old text takes to leave
 const TEXT_SWAP_MS = 420; // swap only after the old text is fully gone
@@ -134,6 +219,9 @@ function getDesktop() {
 }
 
 const pad = (n: number) => String(n).padStart(2, "0");
+
+const EXPLORE_CLASS =
+  "inline-block rounded-full border border-white/40 px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] transition hover:bg-white hover:text-black";
 
 interface IncomingLayer {
   /** index in `destinations` */
@@ -164,6 +252,7 @@ export default function HeroSection() {
   const [shiftPx, setShiftPx] = useState(0);
   const [busy, setBusy] = useState(false);
   const [paused, setPaused] = useState(false);
+  const [tabHidden, setTabHidden] = useState(false);
   const [progressRun, setProgressRun] = useState(false);
 
   const isDesktop = useSyncExternalStore(subscribeDesktop, getDesktop, () => false);
@@ -173,6 +262,7 @@ export default function HeroSection() {
   const cardRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const busyRef = useRef(false);
   const timers = useRef<number[]>([]);
+  const frames = useRef<number[]>([]);
 
   const current = destinations[textIndex];
   const upcoming = order.slice(1);
@@ -222,11 +312,13 @@ export default function HeroSection() {
       setTextVisible(false);
 
       // Two frames later, start the CSS transition
-      requestAnimationFrame(() =>
-        requestAnimationFrame(() =>
+      const f1 = requestAnimationFrame(() => {
+        const f2 = requestAnimationFrame(() =>
           setIncoming((prev) => (prev ? { ...prev, go: true } : prev))
-        )
-      );
+        );
+        frames.current.push(f2);
+      });
+      frames.current.push(f1);
 
       // 2) Only once the old text is fully gone: swap the content and
       //    let the new text come in
@@ -246,6 +338,8 @@ export default function HeroSection() {
           setBusy(false);
           busyRef.current = false;
           stripRef.current?.scrollTo({ left: 0 });
+          timers.current = [];
+          frames.current = [];
         }, TRANSITION_MS + 60)
       );
     },
@@ -255,9 +349,10 @@ export default function HeroSection() {
   const goNext = () => transitionTo("next", 0);
   const goPrev = () => transitionTo("prev");
 
-  // Autoplay (also drives the orange bar at the top)
+  // Autoplay (also drives the orange bar at the top).
+  // Never starts while a transition is running, or while paused / tab hidden.
   useEffect(() => {
-    if (busy || paused) return;
+    if (busy || paused || tabHidden) return;
     const raf = requestAnimationFrame(() =>
       requestAnimationFrame(() => setProgressRun(true))
     );
@@ -266,12 +361,36 @@ export default function HeroSection() {
       cancelAnimationFrame(raf);
       window.clearTimeout(id);
     };
-  }, [busy, paused, transitionTo]);
+  }, [busy, paused, tabHidden, transitionTo]);
 
-  // Clear pending timers on unmount
+  // Pause when the browser tab is not visible
   useEffect(() => {
-    const pending = timers.current;
-    return () => pending.forEach((t) => window.clearTimeout(t));
+    const onVisibility = () => {
+      const hidden = document.hidden;
+      setTabHidden(hidden);
+      if (hidden) setProgressRun(false);
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
+
+  // Preload the next two destination images so the expansion never flickers
+  useEffect(() => {
+    [order[1], order[2]].forEach((i) => {
+      if (i === undefined) return;
+      const img = new Image();
+      img.src = destinations[i].image;
+    });
+  }, [order]);
+
+  // Clear pending timers and animation frames on unmount
+  useEffect(() => {
+    const pendingTimers = timers;
+    const pendingFrames = frames;
+    return () => {
+      pendingTimers.current.forEach((t) => window.clearTimeout(t));
+      pendingFrames.current.forEach((f) => cancelAnimationFrame(f));
+    };
   }, []);
 
   /* --------------------------------- styles -------------------------------- */
@@ -286,6 +405,15 @@ export default function HeroSection() {
     transitionDelay: textVisible ? `${150 + i * 90}ms` : "0ms",
   });
 
+  // Only mount full-size backgrounds that can be needed right now:
+  // active, next, previous and the one currently expanding in.
+  const mountedBackgrounds = new Set<number>([
+    order[0],
+    order[1],
+    order[total - 1],
+  ]);
+  if (incoming) mountedBackgrounds.add(incoming.index);
+
   /* --------------------------------- render -------------------------------- */
 
   return (
@@ -293,24 +421,31 @@ export default function HeroSection() {
       ref={sectionRef}
       className={`${inter.className} relative h-[100svh] min-h-[680px] w-full overflow-hidden bg-neutral-900 text-white`}
     >
-      {/* ---------- Background layers (all preloaded, only opacity toggles) ---------- */}
-      {destinations.map((d, i) => (
-        <div
-          key={d.id}
-          className="absolute inset-0"
-          style={{ background: d.fallback, opacity: i === order[0] ? 1 : 0 }}
-        >
-          <img
-            src={d.image}
-            alt={i === order[0] ? d.name : ""}
-            draggable={false}
-            onError={(e) => {
-              e.currentTarget.style.display = "none";
-            }}
-            className="h-full w-full scale-105 object-cover"
-          />
-        </div>
-      ))}
+      {/* ---------- Background layers (active + neighbours only, opacity toggles) ---------- */}
+      {destinations.map((d, i) => {
+        if (!mountedBackgrounds.has(i)) return null;
+        const isActive = i === order[0];
+        return (
+          <div
+            key={d.id}
+            className="absolute inset-0"
+            style={{ background: d.fallback, opacity: isActive ? 1 : 0 }}
+          >
+            <img
+              src={d.image}
+              alt={isActive ? d.name : ""}
+              draggable={false}
+              decoding="async"
+              loading="eager"
+              fetchPriority={isActive ? "high" : "auto"}
+              onError={(e) => {
+                e.currentTarget.style.display = "none";
+              }}
+              className="h-full w-full scale-105 object-cover object-center"
+            />
+          </div>
+        );
+      })}
 
       {/* ---------- Incoming layer: expands from the card to full screen ---------- */}
       {incoming && (
@@ -332,10 +467,11 @@ export default function HeroSection() {
             src={destinations[incoming.index].image}
             alt=""
             draggable={false}
+            decoding="async"
             onError={(e) => {
               e.currentTarget.style.display = "none";
             }}
-            className="h-full w-full object-cover"
+            className="h-full w-full object-cover object-center"
             style={{
               transform: `scale(${incoming.go ? 1.05 : 1.3})`,
               transition: `transform ${TRANSITION_MS}ms ${EASE}`,
@@ -424,9 +560,15 @@ export default function HeroSection() {
                 <path d="M6 3h12v18l-6-4-6 4z" />
               </Icon>
             </span>
-            <button className="rounded-full border border-white/40 px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] transition hover:bg-white hover:text-black">
-              Explore Destination
-            </button>
+            {current.href ? (
+              <Link href={current.href} className={EXPLORE_CLASS}>
+                Explore Destination
+              </Link>
+            ) : (
+              <button type="button" className={EXPLORE_CLASS}>
+                Explore Destination
+              </button>
+            )}
           </div>
         </div>
 
@@ -438,6 +580,16 @@ export default function HeroSection() {
             setProgressRun(false);
           }}
           onMouseLeave={() => setPaused(false)}
+          onFocus={() => {
+            setPaused(true);
+            setProgressRun(false);
+          }}
+          onBlur={() => setPaused(false)}
+          onTouchStart={() => {
+            setPaused(true);
+            setProgressRun(false);
+          }}
+          onTouchEnd={() => setPaused(false)}
         >
           {/* Cards (horizontal scroll on mobile / tablet) */}
           <div
@@ -471,10 +623,12 @@ export default function HeroSection() {
                       src={d.thumb}
                       alt=""
                       draggable={false}
+                      loading={pos < 5 ? "eager" : "lazy"}
+                      decoding="async"
                       onError={(e) => {
                         e.currentTarget.style.display = "none";
                       }}
-                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-110"
                     />
                     <div
                       className="absolute inset-0"
