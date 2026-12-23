@@ -153,10 +153,10 @@ function Postcard({ p, index }: { p: (typeof POSTCARDS)[number]; index: number }
 /*  Page                                                                       */
 /* ========================================================================== */
 
-export default function AboutPage({ heroImage }: { heroImage?: string }) {
-  // Hero image: prop → env variable → default. Falls back to the default if the URL fails to load.
+export default function AboutPage() {
+  // Hero image: env variable → default. Falls back to the default if the URL fails to load.
   const [heroFailed, setHeroFailed] = useState(false);
-  const heroSrc = (!heroFailed && (heroImage || process.env.NEXT_PUBLIC_ABOUT_HERO_URL)) || DEFAULT_HERO;
+  const heroSrc = (!heroFailed && process.env.NEXT_PUBLIC_ABOUT_HERO_URL) || DEFAULT_HERO;
 
   // Route (dotted line) between polaroid centres, in order
   const centres = PLACES.map((p) => ({ x: p.x + 8, y: p.y + 15 }));
