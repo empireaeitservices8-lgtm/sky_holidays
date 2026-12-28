@@ -125,7 +125,7 @@ export default function RouteSection() {
             src={MAP_IMAGE}
             alt=""
             fill
-            sizes="(min-width: 1024px) 480px, 100vw"
+            sizes="(min-width: 512px) 480px, calc(100vw - 32px)"
             quality={70}
             className="scale-110 object-cover blur-md"
           />

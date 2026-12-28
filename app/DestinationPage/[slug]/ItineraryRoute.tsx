@@ -348,7 +348,7 @@ export default function ItineraryRoute({
               src={heroImage}
               alt=""
               fill
-              sizes="(min-width: 1024px) 480px, 100vw"
+              sizes="(min-width: 560px) 480px, calc(100vw - 80px)"
               quality={70}
               className="scale-110 object-cover blur-md"
             />

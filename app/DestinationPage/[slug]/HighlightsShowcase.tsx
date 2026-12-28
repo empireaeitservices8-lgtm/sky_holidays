@@ -58,7 +58,7 @@ export default function HighlightsShowcase({
             src={toHighRes(image)}
             alt={name}
             fill
-            sizes="(min-width: 1024px) 600px, 100vw"
+            sizes="(min-width: 1024px) 420px, (min-width: 640px) calc(100vw - 112px), calc(100vw - 72px)"
             className="object-cover object-center transition-transform duration-700 ease-out"
             style={{
               transform: shouldZoom && !reduce ? "scale(1.06)" : "scale(1)",
