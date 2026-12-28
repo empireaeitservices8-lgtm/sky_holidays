@@ -1,63 +1,71 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Playfair_Display, Inter } from "next/font/google";
+import { destinationPackages } from "./packages";
 
 const heading = Playfair_Display({ subsets: ["latin"], weight: ["500", "600"], display: "swap" });
 const body = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], display: "swap" });
 
-/* ---------------- Data (replace with your real data / API) ---------------- */
-const u = (id: string, w: number) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
-
+/* ---------------- Data ---------------- */
 interface Destination {
   id: string;
   name: string;
   country: string;
+  city?: string;
   heroImage: string;
   cardImage: string;
   description: string;
+  packageSlug: string;
+  startingPrice: string;
+  durationRange: string;
+  packageCount: number;
+  searchText: string;
 }
 
-// Hero (big background) photo and card photo are different on purpose.
-// To change an image, replace its photo ID (or swap u(...) for any full image URL).
-const make = (id: string, name: string, country: string, heroPhoto: string, cardPhoto: string, description: string): Destination => ({
-  id, name, country, description, heroImage: u(heroPhoto, 2400), cardImage: u(cardPhoto, 600),
-});
-
-const destinations: Destination[] = [
-  make("santorini", "Santorini", "Greece", "photo-1570077188670-e3a8d69ac5ff", "photo-1613395877344-13d4a8e0d49e", "Whitewashed villages and blue domes above the Aegean."),
-  make("amalfi", "Amalfi Coast", "Italy", "photo-1534113414509-0eec2bfb493f", "photo-1533676802871-eca1ae998cd5", "Cliffside towns glowing over a golden Mediterranean sunset."),
-  make("bora-bora", "Bora Bora", "French Polynesia", "photo-1589197331516-4d84b72ebde3", "photo-1532408840957-031d8034aeef", "Overwater villas on turquoise lagoons."),
-  make("machu-picchu", "Machu Picchu", "Peru", "photo-1526392060635-9d6019884377", "photo-1587595431973-160d0d94add1", "An ancient Incan citadel in the clouds."),
-  make("serengeti", "Serengeti", "Tanzania", "photo-1516426122078-c23e76319801", "photo-1547970810-dc1eac37d174", "Endless savannah and the great migration."),
-  make("kyoto", "Kyoto", "Japan", "photo-1493976040374-85c8e12f0c0e", "photo-1528164344705-47542687000d", "Temples, pagodas and misty reflections."),
-  make("maldives", "Maldives", "Maldives", "photo-1514282401047-d79a71a590e8", "photo-1573843981267-be1999ff37cd", "Private islands and crystal-clear water."),
-  make("swiss-alps", "Swiss Alps", "Switzerland", "photo-1531366936337-7c912a4589a7", "photo-1530122037265-a5f1f91d3b99", "Snow-capped peaks and alpine villages."),
-  make("bali", "Bali", "Indonesia", "photo-1537996194471-e657df975ab4", "photo-1518548419970-58e3b4079ab2", "Rice terraces, temples and tropical calm."),
-  make("paris", "Paris", "France", "photo-1502602898657-3e91760cbb34", "photo-1499856871958-5b9627545d1a", "Cafés, art and the Eiffel Tower at dusk."),
-  make("dubai", "Dubai", "UAE", "photo-1512453979798-5ea266f8880c", "photo-1518684079-3c830dcef090", "A futuristic skyline rising from the desert."),
-  make("iceland", "Iceland", "Iceland", "photo-1504829857797-ddff29c27927", "photo-1531168556467-80aace0d0144", "Waterfalls, glaciers and northern lights."),
-  // More destinations (same photo used for background and card — add a second ID to use a different card photo)
-  make("tokyo", "Tokyo", "Japan", "photo-1540959733332-eab4deabeeaf", "photo-1540959733332-eab4deabeeaf", "Neon nights and quiet shrines side by side."),
-  make("new-york", "New York", "USA", "photo-1496442226666-8d4d0e62e6e9", "photo-1496442226666-8d4d0e62e6e9", "The skyline that never sleeps."),
-  make("london", "London", "United Kingdom", "photo-1513635269975-59663e0ac1ad", "photo-1513635269975-59663e0ac1ad", "Royal landmarks and riverside views."),
-  make("rome", "Rome", "Italy", "photo-1552832230-c0197dd311b5", "photo-1552832230-c0197dd311b5", "Ancient ruins and timeless piazzas."),
-  make("venice", "Venice", "Italy", "photo-1514890547357-a9ee288728e0", "photo-1514890547357-a9ee288728e0", "Gondolas drifting through glittering canals."),
-  make("barcelona", "Barcelona", "Spain", "photo-1583422409516-2895a77efded", "photo-1583422409516-2895a77efded", "Gaudí architecture and sunny beaches."),
-  make("cappadocia", "Cappadocia", "Turkey", "photo-1570939274717-7eda259b50ed", "photo-1570939274717-7eda259b50ed", "Hot-air balloons over fairy-chimney valleys."),
-  make("petra", "Petra", "Jordan", "photo-1579606032821-4e6161c81bd3", "photo-1579606032821-4e6161c81bd3", "The rose-red city carved into stone."),
-  make("sydney", "Sydney", "Australia", "photo-1506973035872-a4ec16b8e8d9", "photo-1506973035872-a4ec16b8e8d9", "Harbour views and the iconic Opera House."),
-  make("cape-town", "Cape Town", "South Africa", "photo-1580060839134-75a5edca2e99", "photo-1580060839134-75a5edca2e99", "Table Mountain meets the Atlantic."),
-  make("marrakech", "Marrakech", "Morocco", "photo-1597212618440-806262de4f6b", "photo-1597212618440-806262de4f6b", "Souks, spices and riad courtyards."),
-  make("agra", "Agra", "India", "photo-1564507592333-c60657eea523", "photo-1564507592333-c60657eea523", "The Taj Mahal glowing at sunrise."),
-  make("grand-canyon", "Grand Canyon", "USA", "photo-1474044159687-1ee9f3a51722", "photo-1474044159687-1ee9f3a51722", "Layers of red rock stretching to the horizon."),
-  make("banff", "Banff", "Canada", "photo-1561134643-668f9057cce4", "photo-1561134643-668f9057cce4", "Turquoise lakes beneath the Rockies."),
-  make("great-barrier-reef", "Great Barrier Reef", "Australia", "photo-1582967788606-a171c1080cb0", "photo-1582967788606-a171c1080cb0", "The world's largest living coral reef."),
-  make("phuket", "Phuket", "Thailand", "photo-1552465011-b4e21bf6e79a", "photo-1552465011-b4e21bf6e79a", "Limestone cliffs and warm Andaman waters."),
-  make("singapore", "Singapore", "Singapore", "photo-1525625293386-3f8f99389edd", "photo-1525625293386-3f8f99389edd", "Garden city with a dazzling skyline."),
-  make("hawaii", "Hawaii", "USA", "photo-1507876466758-bc54f384809c", "photo-1507876466758-bc54f384809c", "Volcanic landscapes and golden beaches."),
+const DISPLAY_ORDER = [
+  "kenya",
+  "kazakhstan",
+  "azerbaijan",
+  "maldives",
+  "japan",
+  "bali",
+  "thailand",
+  "vietnam",
+  "uzbekistan",
+  "georgia",
+  "sri-lanka",
 ];
+
+const featuredDestinations: Destination[] = destinationPackages
+  .map((d) => ({
+    id: d.slug,
+    name: d.name,
+    country: d.country,
+    city: d.city,
+    heroImage: d.heroImage,
+    cardImage: d.cardImage,
+    description: d.tagline,
+    packageSlug: d.slug,
+    startingPrice: d.startingPrice,
+    durationRange: d.durationRange,
+    packageCount: d.packages.length,
+    searchText: [
+      d.name,
+      d.country,
+      d.city,
+      d.tagline,
+      ...d.packages.flatMap((p) => [p.title, p.city]),
+    ]
+      .join(" ")
+      .toLowerCase(),
+  }))
+  .sort((a, b) => DISPLAY_ORDER.indexOf(a.id) - DISPLAY_ORDER.indexOf(b.id));
+
+const destinations: Destination[] = featuredDestinations;
 
 const AUTO_CHANGE_MS = 2000; // background changes automatically every 2 seconds
 
@@ -78,7 +86,9 @@ interface SearchParams { destination: string }
 function SearchPanel({ query, setQuery, onSearch }: { query: string; setQuery: (v: string) => void; onSearch: (p: SearchParams) => void }) {
   const [open, setOpen] = useState(false);
 
-  const suggestions = destinations.filter((d) => `${d.name} ${d.country}`.toLowerCase().includes(query.toLowerCase()));
+  const suggestions = destinations.filter((d) =>
+    (d.searchText ?? `${d.name} ${d.country} ${d.city ?? ""}`.toLowerCase()).includes(query.toLowerCase())
+  );
   const label = "block text-[10px] font-semibold uppercase tracking-widest text-white/80";
   const field = "flex flex-1 items-center gap-3 px-4 py-2.5";
 
@@ -102,8 +112,13 @@ function SearchPanel({ query, setQuery, onSearch }: { query: string; setQuery: (
             <ul className="absolute left-2 right-2 top-full z-40 mt-2 max-h-64 overflow-auto rounded-2xl border border-white/30 bg-black/80 backdrop-blur-xl">
               {suggestions.map((d) => (
                 <li key={d.id}>
-                  <button type="button" onMouseDown={() => { setQuery(d.name); setOpen(false); }} className="w-full px-4 py-2.5 text-left text-sm hover:bg-white/15">
-                    {d.name}, <span className="text-white/70">{d.country}</span>
+                  <button type="button" onMouseDown={() => { setQuery(d.name); setOpen(false); onSearch({ destination: d.name }); }} className="flex w-full items-center justify-between px-4 py-2.5 text-left text-sm hover:bg-white/15">
+                    <span>
+                      {d.name}, <span className="text-white/70">{d.city && d.city !== d.name ? d.city : d.country}</span>
+                    </span>
+                    {d.startingPrice && (
+                      <span className="text-xs font-medium text-[#F07850]">{d.startingPrice}</span>
+                    )}
                   </button>
                 </li>
               ))}
@@ -124,29 +139,65 @@ function SearchPanel({ query, setQuery, onSearch }: { query: string; setQuery: (
 /* ---------------- Card ---------------- */
 function Card({ d, active, favorite, onSelect, onFavorite }: { d: Destination; active: boolean; favorite: boolean; onSelect: (id: string) => void; onFavorite: (id: string) => void }) {
   const [src, setSrc] = useState(d.cardImage);
-  return (
-    <div
-      role="button" tabIndex={0} aria-pressed={active} aria-label={`${d.name}, ${d.country}`}
-      onClick={() => onSelect(d.id)} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && onSelect(d.id)}
-      className={`group relative aspect-[4/5] w-full cursor-pointer overflow-hidden rounded-2xl border-2 shadow-lg transition duration-300 hover:-translate-y-1 hover:scale-[1.03] ${active ? "border-white ring-2 ring-white/70" : "border-white/30"}`}
-    >
+
+  const cardInner = (
+    <>
       <Image src={src} alt="" fill sizes="(min-width:1024px) 15vw, (min-width:640px) 30vw, 45vw" draggable={false} onError={() => setSrc(d.heroImage)} className="object-cover transition-transform duration-500 group-hover:scale-110" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent transition-opacity group-hover:from-black/90" />
-      <button type="button" aria-label={favorite ? "Remove from wishlist" : "Add to wishlist"}
-        onClick={(e) => { e.stopPropagation(); onFavorite(d.id); }}
-        className={`absolute right-2 top-2 rounded-full bg-black/25 p-1.5 backdrop-blur transition hover:bg-black/45 ${favorite ? "text-[#F07850]" : "text-white"}`}>
-        <HeartIcon size={18} fill={favorite} />
-      </button>
+      {d.packageCount && d.packageCount > 1 && (
+        <span className="absolute left-2 top-2 rounded-full bg-[#F07850]/90 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur">
+          {d.packageCount} Packages
+        </span>
+      )}
       <div className="absolute bottom-3 left-3 right-3 text-left text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.8)]">
         <p className={`${heading.className} text-lg leading-tight`}>{d.name}</p>
-        <p className="text-xs text-white/90">{d.country}</p>
+        <p className="text-xs text-white/90">
+          {d.city && d.city !== d.name ? `${d.city} · ${d.country}` : d.country}
+        </p>
+        {d.startingPrice && d.durationRange && (
+          <p className="mt-1.5 flex flex-wrap items-center justify-between gap-1 text-[11px] font-medium">
+            <span className="text-[#F5EFE7]">{d.startingPrice}</span>
+            <span className="text-white/75">{d.durationRange}</span>
+          </p>
+        )}
       </div>
+    </>
+  );
+
+  const cardClass = `group relative block aspect-[4/5] w-full cursor-pointer overflow-hidden rounded-2xl border-2 shadow-lg transition duration-300 hover:-translate-y-1 hover:scale-[1.03] ${active ? "border-white ring-2 ring-white/70" : "border-white/30"}`;
+
+  return (
+    <div className="relative">
+      {d.packageSlug ? (
+        <Link
+          href={`/DestinationPage/${d.packageSlug}`}
+          onMouseEnter={() => onSelect(d.id)}
+          aria-label={`View ${d.name} tour packages`}
+          className={cardClass}
+        >
+          {cardInner}
+        </Link>
+      ) : (
+        <div
+          role="button" tabIndex={0} aria-pressed={active} aria-label={`${d.name}, ${d.country}`}
+          onClick={() => onSelect(d.id)} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && onSelect(d.id)}
+          className={cardClass}
+        >
+          {cardInner}
+        </div>
+      )}
+      <button type="button" aria-label={favorite ? "Remove from wishlist" : "Add to wishlist"}
+        onClick={(e) => { e.stopPropagation(); onFavorite(d.id); }}
+        className={`absolute right-2 top-2 z-10 rounded-full bg-black/25 p-1.5 backdrop-blur transition hover:bg-black/45 ${favorite ? "text-[#F07850]" : "text-white"}`}>
+        <HeartIcon size={18} fill={favorite} />
+      </button>
     </div>
   );
 }
 
 /* ---------------- Page component ---------------- */
 export default function DestinationPage() {
+  const router = useRouter();
   const [activeId, setActiveId] = useState(destinations[0].id);
   const [query, setQuery] = useState("");
   const [favorites, setFavorites] = useState<string[]>([]);
@@ -175,8 +226,27 @@ export default function DestinationPage() {
     setFavorites((f) => (f.includes(id) ? f.filter((x) => x !== id) : [...f, id]));
 
   const handleSearch = (p: SearchParams) => {
-    // Connect this to your real search / booking flow
-    console.log("Search:", p);
+    const q = p.destination.trim().toLowerCase();
+    if (!q) {
+      document.getElementById("destination-discovery")?.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+
+    const pkgMatch = featuredDestinations.find(
+      (d) =>
+        (d.searchText ?? "").includes(q) ||
+        d.id.toLowerCase().includes(q)
+    );
+    if (pkgMatch?.packageSlug) {
+      router.push(`/DestinationPage/${pkgMatch.packageSlug}`);
+      return;
+    }
+
+    const otherMatch = destinations.find(
+      (d) => d.name.toLowerCase().includes(q) || d.country.toLowerCase().includes(q)
+    );
+    if (otherMatch) setActiveId(otherMatch.id);
+    document.getElementById("destination-discovery")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -217,13 +287,21 @@ export default function DestinationPage() {
         <p className="mx-auto mt-3 max-w-xl rounded-full bg-black/35 px-4 py-1.5 text-sm text-white backdrop-blur [animation:riseIn_0.9s_0.25s_ease-out_both]" aria-live="off">
           Featuring {active.name}, {active.country} — {active.description}
         </p>
-        <div className="mt-7 [animation:riseIn_0.9s_0.3s_ease-out_both]">
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-3 [animation:riseIn_0.9s_0.3s_ease-out_both]">
           <button
             onClick={() => document.getElementById("destination-discovery")?.scrollIntoView({ behavior: "smooth" })}
             className="rounded-full bg-[#F5EFE7] px-9 py-3.5 font-medium text-[#1f1a16] shadow-xl transition hover:-translate-y-0.5 hover:scale-105"
           >
             Explore Destinations
           </button>
+          {active.packageSlug && (
+            <Link
+              href={`/DestinationPage/${active.packageSlug}`}
+              className="rounded-full bg-[#F07850] px-8 py-3.5 font-semibold text-white shadow-xl transition hover:-translate-y-0.5 hover:brightness-110"
+            >
+              View {active.name} Package
+            </Link>
+          )}
         </div>
         <div className="relative z-30 mt-8 [animation:riseIn_0.9s_0.45s_ease-out_both]">
           <SearchPanel query={query} setQuery={setQuery} onSearch={handleSearch} />

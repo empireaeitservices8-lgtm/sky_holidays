@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 import { useState } from "react";
+import Link from "next/link";
 import {
   ArrowRight,
   BedDouble,
@@ -145,9 +146,9 @@ export interface WildlifePackage {
 export const wildlifePackages: Record<string, WildlifePackage> = {
   "maasai-mara": {
     rating: "4.9",
-    days: "6 Days",
-    price: "$2,199",
-    blurb: "Big cats, endless plains and the Great Migration in Kenya's most famous reserve.",
+    days: "5 Days",
+    price: "AED 4,199",
+    blurb: "4×4 Safari Land Cruiser game drives, Great Rift Valley views and full-board stay at Masai Mara.",
     amenities: [
       { icon: "lodge", label: "Lodge" },
       { icon: "meal", label: "Meals" },
@@ -156,9 +157,9 @@ export const wildlifePackages: Record<string, WildlifePackage> = {
   },
   amboseli: {
     rating: "4.8",
-    days: "4 Days",
-    price: "$1,499",
-    blurb: "Giant elephant herds with Mount Kilimanjaro rising behind them.",
+    days: "7 Days",
+    price: "AED 9,599",
+    blurb: "Nairobi, Lake Nakuru flamingos, Lake Naivasha boat ride and Masai Mara Big Five safari.",
     amenities: [
       { icon: "lodge", label: "Lodge" },
       { icon: "meal", label: "Meals" },
@@ -198,6 +199,11 @@ export const wildlifePackages: Record<string, WildlifePackage> = {
       { icon: "drive", label: "Game Drives" },
     ],
   },
+};
+
+const PACKAGE_ROUTES: Record<string, string> = {
+  "maasai-mara": "/DestinationPage/kenya",
+  amboseli: "/DestinationPage/kenya",
 };
 
 const DEFAULT_PACKAGE: WildlifePackage = {
@@ -306,13 +312,23 @@ export default function WildlifeDestinationCard({
               <p className="text-sm text-slate-600">From</p>
               <p className="text-2xl font-bold leading-tight text-slate-900">{pkg.price}</p>
             </div>
-            <button
-              onClick={() => onEnquire(d.name)}
-              tabIndex={isClone ? -1 : undefined}
-              className="inline-flex items-center gap-2 rounded-2xl bg-slate-900 px-4 py-3 text-sm font-medium text-white transition hover:bg-slate-700 sm:px-5"
-            >
-              View Package <ArrowRight size={16} aria-hidden="true" />
-            </button>
+            {PACKAGE_ROUTES[d.slug] ? (
+              <Link
+                href={PACKAGE_ROUTES[d.slug]}
+                tabIndex={isClone ? -1 : undefined}
+                className="inline-flex items-center gap-2 rounded-2xl bg-slate-900 px-4 py-3 text-sm font-medium text-white transition hover:bg-slate-700 sm:px-5"
+              >
+                View Package <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            ) : (
+              <button
+                onClick={() => onEnquire(d.name)}
+                tabIndex={isClone ? -1 : undefined}
+                className="inline-flex items-center gap-2 rounded-2xl bg-slate-900 px-4 py-3 text-sm font-medium text-white transition hover:bg-slate-700 sm:px-5"
+              >
+                View Package <ArrowRight size={16} aria-hidden="true" />
+              </button>
+            )}
           </div>
         </div>
       </div>
@@ -369,14 +385,25 @@ export default function WildlifeDestinationCard({
         {/* White panel at the bottom: included items + button */}
         <div className="absolute inset-x-3 bottom-3 rounded-[22px] bg-white p-3.5 shadow-lg">
           <AmenityRow items={pkg.amenities} className="pb-3 pt-1" />
-          <button
-            onClick={() => onEnquire(d.name)}
-            aria-label={`View package: ${d.name}`}
-            tabIndex={isClone ? -1 : undefined}
-            className="flex w-full items-center justify-center gap-3 rounded-2xl bg-slate-900 py-3.5 text-sm font-medium text-white transition hover:bg-slate-700"
-          >
-            View Package <ArrowRight size={16} aria-hidden="true" />
-          </button>
+          {PACKAGE_ROUTES[d.slug] ? (
+            <Link
+              href={PACKAGE_ROUTES[d.slug]}
+              aria-label={`View package: ${d.name}`}
+              tabIndex={isClone ? -1 : undefined}
+              className="flex w-full items-center justify-center gap-3 rounded-2xl bg-slate-900 py-3.5 text-sm font-medium text-white transition hover:bg-slate-700"
+            >
+              View Package <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          ) : (
+            <button
+              onClick={() => onEnquire(d.name)}
+              aria-label={`View package: ${d.name}`}
+              tabIndex={isClone ? -1 : undefined}
+              className="flex w-full items-center justify-center gap-3 rounded-2xl bg-slate-900 py-3.5 text-sm font-medium text-white transition hover:bg-slate-700"
+            >
+              View Package <ArrowRight size={16} aria-hidden="true" />
+            </button>
+          )}
         </div>
       </div>
 

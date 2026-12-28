@@ -66,6 +66,10 @@ interface TourPackage {
   nights: number;
   /** Price per person in INR */
   price: number;
+  /** Optional formatted price override (e.g. AED packages linked to DestinationPage) */
+  priceLabel?: string;
+  /** Optional direct route to the destination detail page */
+  href?: string;
   themes: Theme[];
   image: string;
   fallback: string;
@@ -134,9 +138,11 @@ const packages: TourPackage[] = [
     id: "japan",
     name: "Japan",
     region: "asia",
-    places: "Tokyo · Kyoto · Osaka",
-    nights: 7,
-    price: 129999,
+    places: "Tokyo · Mount Fuji · Kyoto · Osaka",
+    nights: 6,
+    price: 9877,
+    priceLabel: "AED 9,877",
+    href: "/DestinationPage/japan",
     themes: ["Friends", "Family", "Solo & Women", "Group"],
     image: IMG.tokyo,
     fallback: gradient("#8a4f6a", "#1f0c16"),
@@ -145,9 +151,11 @@ const packages: TourPackage[] = [
     id: "bali",
     name: "Bali",
     region: "asia",
-    places: "Ubud · Kintamani · Seminyak",
-    nights: 5,
-    price: 39999,
+    places: "Ubud · Kintamani · Nusa Penida",
+    nights: 4,
+    price: 1199,
+    priceLabel: "AED 1,199",
+    href: "/DestinationPage/bali",
     themes: ["Romantic", "Friends", "Family"],
     image: IMG.bali,
     fallback: gradient("#2a8a8f", "#06292b"),
@@ -156,9 +164,11 @@ const packages: TourPackage[] = [
     id: "maldives",
     name: "Maldives",
     region: "asia",
-    places: "Male · Maafushi",
+    places: "Malé · Maldives Resort",
     nights: 4,
-    price: 69999,
+    price: 4100,
+    priceLabel: "AED 4,100",
+    href: "/DestinationPage/maldives",
     themes: ["Romantic"],
     image: IMG.maldives,
     fallback: gradient("#1f9fb5", "#062c35"),
@@ -193,9 +203,11 @@ const packages: TourPackage[] = [
     id: "kenya-safari",
     name: "Kenya Safari",
     region: "africa",
-    places: "Masai Mara · Nairobi",
-    nights: 6,
-    price: 159999,
+    places: "Nairobi · Masai Mara",
+    nights: 4,
+    price: 4199,
+    priceLabel: "AED 4,199",
+    href: "/DestinationPage/kenya",
     themes: ["Adventure", "Family", "Friends", "Group"],
     image: IMG.safari,
     fallback: gradient("#a8782f", "#241706"),
@@ -486,7 +498,7 @@ export default function DestinationsSection() {
                     <p className="text-[13px] text-white/85 sm:text-sm">
                       Starting from{" "}
                       <span className="whitespace-nowrap text-lg font-semibold text-white sm:text-xl">
-                        {formatPrice(p.price)}
+                        {p.priceLabel ?? formatPrice(p.price)}
                       </span>
                     </p>
                   </div>
@@ -495,7 +507,7 @@ export default function DestinationsSection() {
                   <div className="grid grid-rows-[0fr] opacity-0 transition-all duration-500 ease-out group-focus-within:mt-5 group-focus-within:grid-rows-[1fr] group-focus-within:opacity-100 [@media(hover:hover)]:group-hover:mt-5 [@media(hover:hover)]:group-hover:grid-rows-[1fr] [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:none)]:mt-4 [@media(hover:none)]:grid-rows-[1fr] [@media(hover:none)]:opacity-100">
                     <div className="overflow-hidden">
                       <Link
-                        href={`/destinations/${p.id}`}
+                        href={p.href ?? `/destinations/${p.id}`}
                         className="block rounded-full bg-white py-3 text-center text-[15px] font-semibold transition-colors hover:bg-[#e8f0f6] active:bg-[#e8f0f6] sm:py-3.5 sm:text-base"
                         style={{ color: BLUE }}
                       >

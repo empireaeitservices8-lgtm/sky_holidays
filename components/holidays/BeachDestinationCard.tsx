@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 import { useState } from "react";
+import Link from "next/link";
 import {
   Anchor,
   ArrowRight,
@@ -150,8 +151,8 @@ export const beachPackages: Record<string, BeachPackage> = {
   "yona-beach-club-phuket": {
     rating: "4.8",
     days: "5 Days",
-    price: "$899",
-    blurb: "Beach club days, sunset drinks and island hopping around Phuket.",
+    price: "AED 1,900",
+    blurb: "Phuket beach days, Phi Phi Island speedboat tour and Krabi Seven Islands sunset dinner.",
     amenities: [
       { icon: "hotel", label: "Hotel" },
       { icon: "meal", label: "Breakfast" },
@@ -193,15 +194,20 @@ export const beachPackages: Record<string, BeachPackage> = {
   },
   maldives: {
     rating: "4.9",
-    days: "6 Days",
-    price: "$1,799",
-    blurb: "Overwater villas, crystal lagoons and unforgettable days on the water.",
+    days: "5 Days",
+    price: "AED 4,100",
+    blurb: "4 nights in a 4-star Maldives resort with breakfast, shared speedboat transfers and island activities.",
     amenities: [
-      { icon: "hotel", label: "Villa" },
+      { icon: "hotel", label: "4★ Resort" },
       { icon: "meal", label: "Breakfast" },
       { icon: "boat", label: "Transfers" },
     ],
   },
+};
+
+const PACKAGE_ROUTES: Record<string, string> = {
+  "yona-beach-club-phuket": "/DestinationPage/thailand",
+  maldives: "/DestinationPage/maldives",
 };
 
 const DEFAULT_PACKAGE: BeachPackage = {
@@ -310,13 +316,23 @@ export default function BeachDestinationCard({
               <p className="text-sm text-slate-600">From</p>
               <p className="text-2xl font-bold leading-tight text-slate-900">{pkg.price}</p>
             </div>
-            <button
-              onClick={() => onEnquire(d.name)}
-              tabIndex={isClone ? -1 : undefined}
-              className="inline-flex items-center gap-2 rounded-2xl bg-slate-900 px-4 py-3 text-sm font-medium text-white transition hover:bg-slate-700 sm:px-5"
-            >
-              View Package <ArrowRight size={16} aria-hidden="true" />
-            </button>
+            {PACKAGE_ROUTES[d.slug] ? (
+              <Link
+                href={PACKAGE_ROUTES[d.slug]}
+                tabIndex={isClone ? -1 : undefined}
+                className="inline-flex items-center gap-2 rounded-2xl bg-slate-900 px-4 py-3 text-sm font-medium text-white transition hover:bg-slate-700 sm:px-5"
+              >
+                View Package <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            ) : (
+              <button
+                onClick={() => onEnquire(d.name)}
+                tabIndex={isClone ? -1 : undefined}
+                className="inline-flex items-center gap-2 rounded-2xl bg-slate-900 px-4 py-3 text-sm font-medium text-white transition hover:bg-slate-700 sm:px-5"
+              >
+                View Package <ArrowRight size={16} aria-hidden="true" />
+              </button>
+            )}
           </div>
         </div>
       </div>
@@ -373,14 +389,25 @@ export default function BeachDestinationCard({
         {/* White panel at the bottom: included items + button */}
         <div className="absolute inset-x-3 bottom-3 rounded-[22px] bg-white p-3.5 shadow-lg">
           <AmenityRow items={pkg.amenities} className="pb-3 pt-1" />
-          <button
-            onClick={() => onEnquire(d.name)}
-            aria-label={`View package: ${d.name}`}
-            tabIndex={isClone ? -1 : undefined}
-            className="flex w-full items-center justify-center gap-3 rounded-2xl bg-slate-900 py-3.5 text-sm font-medium text-white transition hover:bg-slate-700"
-          >
-            View Package <ArrowRight size={16} aria-hidden="true" />
-          </button>
+          {PACKAGE_ROUTES[d.slug] ? (
+            <Link
+              href={PACKAGE_ROUTES[d.slug]}
+              aria-label={`View package: ${d.name}`}
+              tabIndex={isClone ? -1 : undefined}
+              className="flex w-full items-center justify-center gap-3 rounded-2xl bg-slate-900 py-3.5 text-sm font-medium text-white transition hover:bg-slate-700"
+            >
+              View Package <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          ) : (
+            <button
+              onClick={() => onEnquire(d.name)}
+              aria-label={`View package: ${d.name}`}
+              tabIndex={isClone ? -1 : undefined}
+              className="flex w-full items-center justify-center gap-3 rounded-2xl bg-slate-900 py-3.5 text-sm font-medium text-white transition hover:bg-slate-700"
+            >
+              View Package <ArrowRight size={16} aria-hidden="true" />
+            </button>
+          )}
         </div>
       </div>
 

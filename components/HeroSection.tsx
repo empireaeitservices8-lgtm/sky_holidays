@@ -67,6 +67,7 @@ const destinations: Destination[] = [
       "Island beaches, golden temples and lively night markets. Experience the warm hospitality and rich flavours of Thailand.",
     ...photo("photo-1528181304800-259b08848526"),
     fallback: "linear-gradient(135deg,#2b8a9a,#0e2f36)",
+    href: "/DestinationPage/thailand",
   },
   {
     id: "vietnam",
@@ -77,6 +78,7 @@ const destinations: Destination[] = [
       "Limestone bays, lantern-lit old towns and terraced hills. Discover a country of striking scenery and timeless culture.",
     ...photo("photo-1528127269322-539801943592"),
     fallback: "linear-gradient(135deg,#3f7d6e,#10261f)",
+    href: "/DestinationPage/vietnam",
   },
   {
     id: "bali",
@@ -87,6 +89,7 @@ const destinations: Destination[] = [
       "Rice terraces, sea temples and relaxed beach days. Unwind on the Island of the Gods at your own pace.",
     ...photo("photo-1537996194471-e657df975ab4"),
     fallback: "linear-gradient(135deg,#3c8d6a,#10301f)",
+    href: "/DestinationPage/bali",
   },
   {
     id: "hong-kong-macau",
@@ -107,6 +110,7 @@ const destinations: Destination[] = [
       "Ancient shrines, cherry blossoms and modern cities. Travel from Tokyo to Kyoto and see tradition and innovation side by side.",
     ...photo("photo-1493976040374-85c8e12f0c0e"),
     fallback: "linear-gradient(135deg,#5b7a8c,#1c2a33)",
+    href: "/DestinationPage/japan",
   },
   {
     id: "australia",
@@ -127,6 +131,7 @@ const destinations: Destination[] = [
       "Mountain villages, historic old towns and celebrated wine country. A welcoming destination at the crossroads of two continents.",
     ...photo("photo-1565008576549-57569a49371d"),
     fallback: "linear-gradient(135deg,#6b5a46,#201a12)",
+    href: "/DestinationPage/georgia",
   },
   {
     id: "switzerland",
@@ -187,6 +192,7 @@ const destinations: Destination[] = [
       "Open savannah, big-cat sightings and the great migration. Go on a guided safari in one of Africa's best-known reserves.",
     ...photo("photo-1516426122078-c23e76319801"),
     fallback: "linear-gradient(135deg,#b98a3f,#3a2a0f)",
+    href: "/DestinationPage/kenya",
   },
 ];
 
