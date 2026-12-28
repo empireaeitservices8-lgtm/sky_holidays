@@ -1013,11 +1013,11 @@ function ServiceRow({
 /* MAIN SERVICES PAGE */
 /* ========================================================================== */
 
-export default function ServicesPage({ heroImage }: { heroImage?: string }) {
-  // Hero image: prop → env variable → default. Falls back to the default if the URL fails to load.
+export default function ServicesPage() {
+  // Hero image: env variable → default. Falls back to the default if the URL fails to load.
   const [heroFailed, setHeroFailed] = useState(false);
   const heroSrc =
-    (!heroFailed && (heroImage || process.env.NEXT_PUBLIC_SERVICES_HERO_URL)) ||
+    (!heroFailed && process.env.NEXT_PUBLIC_SERVICES_HERO_URL) ||
     DEFAULT_HERO;
 
   return (
