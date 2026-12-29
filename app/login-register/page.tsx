@@ -84,7 +84,6 @@ export default function LoginRegisterPage() {
       //   headers: { "Content-Type": "application/json" },
       //   body: JSON.stringify(form),
       // });
-      console.log(isRegister ? "Register" : "Login", form);
     } catch {
       setError("Something went wrong. Please try again.");
     } finally {
@@ -94,7 +93,7 @@ export default function LoginRegisterPage() {
 
   const handleSocial = (provider: "apple" | "google" | "facebook") => {
     // TODO: connect your OAuth provider, e.g. signIn(provider) from next-auth
-    console.log("Social login:", provider);
+    void provider;
   };
 
   const input =

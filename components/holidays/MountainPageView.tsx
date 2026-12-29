@@ -61,17 +61,6 @@ export const mountainDestinations: HolidayDestination[] = [
   },
 ];
 
-// Dev-only check: warns in the console if a destination has no matching activities entry
-if (process.env.NODE_ENV !== "production") {
-  mountainDestinations.forEach((d) => {
-    if (!mountainActivities[d.slug]) {
-      console.warn(
-        `[Mountain page] No activities found for slug "${d.slug}". Add it to mountainActivities in MountainDestinationCard.tsx.`
-      );
-    }
-  });
-}
-
 const font = Montserrat({ subsets: ["latin"], display: "swap" });
 const TINT = "#effaf5";
 const GAP = 24; // px gap between marquee cards (matches gap-6)

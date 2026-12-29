@@ -73,17 +73,6 @@ export const cityDestinations: HolidayDestination[] = [
   },
 ];
 
-// Dev-only check: warns in the console if a destination has no matching activities entry
-if (process.env.NODE_ENV !== "production") {
-  cityDestinations.forEach((d) => {
-    if (!cityActivities[d.slug]) {
-      console.warn(
-        `[Cities page] No activities found for slug "${d.slug}". Add it to cityActivities in CityDestinationCard.tsx.`
-      );
-    }
-  });
-}
-
 const font = Montserrat({ subsets: ["latin"], display: "swap" });
 const ACCENT = "#5b5bd6"; // main theme colour of the Cities page
 const TINT = "#f3f2ff";

@@ -106,9 +106,8 @@ export default function HighlightsShowcase({
                     ease: EASE,
                   }}
                   onMouseEnter={() => setHoveredIndex(i)}
-                  className={`flex items-baseline gap-4 rounded-xl px-3 py-4 transition-colors duration-200 sm:gap-5 sm:px-4 ${
-                    isHovered ? "bg-[#F07850]/15" : "bg-transparent"
-                  }`}
+                  className={`flex items-baseline gap-4 rounded-xl px-3 py-4 transition-colors duration-200 sm:gap-5 sm:px-4 ${isHovered ? "bg-[#F07850]/15" : "bg-transparent"
+                    }`}
                 >
                   <span
                     className={`${heading.className} w-9 shrink-0 text-2xl font-medium tabular-nums leading-none transition-transform duration-300 sm:w-11 sm:text-3xl`}

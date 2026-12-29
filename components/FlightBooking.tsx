@@ -248,7 +248,6 @@ export default function FlightBooking({ onSearch }: FlightBookingProps) {
       promoCode: promo.trim(),
     };
     if (onSearch) onSearch(data);
-    else console.log("Flight search:", data);
   };
 
   const cell =

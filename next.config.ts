@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
+  compiler: {
+    removeConsole: true,
+  },
   images: {
     qualities: [70, 75, 80],
     remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],

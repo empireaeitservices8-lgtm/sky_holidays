@@ -66,17 +66,6 @@ export const wildlifeDestinations: HolidayDestination[] = [
   },
 ];
 
-// Dev-only check: warns in the console if a destination has no matching activities entry
-if (process.env.NODE_ENV !== "production") {
-  wildlifeDestinations.forEach((d) => {
-    if (!wildlifeActivities[d.slug]) {
-      console.warn(
-        `[Wildlife page] No activities found for slug "${d.slug}". Add it to wildlifeActivities in WildlifeDestinationCard.tsx.`
-      );
-    }
-  });
-}
-
 const font = Montserrat({ subsets: ["latin"], display: "swap" });
 const ACCENT = "#b45309"; // main theme colour of the Wildlife page
 const TINT = "#fdf2e0";

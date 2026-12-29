@@ -60,17 +60,6 @@ export const countrysideDestinations: HolidayDestination[] = [
   },
 ];
 
-// Dev-only check: warns in the console if a destination has no matching activities entry
-if (process.env.NODE_ENV !== "production") {
-  countrysideDestinations.forEach((d) => {
-    if (!countrysideActivities[d.slug]) {
-      console.warn(
-        `[Countryside page] No activities found for slug "${d.slug}". Add it to countrysideActivities in CountrysideDestinationCard.tsx.`
-      );
-    }
-  });
-}
-
 const font = Montserrat({ subsets: ["latin"], display: "swap" });
 const ACCENT = "#d9822b"; // main theme colour of the Countryside page (warm amber)
 const TINT = "#fff6ec";
