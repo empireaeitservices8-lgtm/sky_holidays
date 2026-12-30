@@ -117,6 +117,6 @@ export const groupByCountry = (items: HolidayDestination[]) => {
 };
 
 /* ---------- Enquiry settings: replace with the real contact details ---------- */
-export const ENQUIRY_EMAIL = "info@yourdomain.com";
+export const ENQUIRY_EMAIL = "skyseventravels@gmail.com";
 /** International format, digits only, e.g. "919876543210". Leave "" to hide the WhatsApp button. */
-export const WHATSAPP_NUMBER = "";
+export const WHATSAPP_NUMBER = "971505154117";

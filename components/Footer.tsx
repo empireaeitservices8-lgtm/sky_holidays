@@ -10,8 +10,8 @@ const TAGLINE = "Handpicked holidays across India and the world.";
 const COPYRIGHT_YEAR = 2026; // fixed on purpose, see note below
 
 const CONTACT = {
-  phone: "+91 00000 00000",
-  email: "hello@yourdomain.com",
+  phone: "+971 50 515 4117",
+  email: "skyseventravels@gmail.com",
   address: "Your office address, City, State",
 };
 

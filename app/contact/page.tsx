@@ -28,8 +28,8 @@ const body = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], display:
 /* -------------------------------------------------------------------------- */
 
 const BRAND = "Your Travel Brand";
-const PHONE = "+91 00000 00000";
-const EMAIL = "hello@yourdomain.com";
+const PHONE = "+971 50 515 4117";
+const EMAIL = "skyseventravels@gmail.com";
 const ADDRESS = "Your office address, Business Bay, Dubai, UAE";
 const MAP_QUERY = "Business Bay, Dubai, United Arab Emirates"; // what the map should show
 const HOURS = "Mon – Sat, 9:30 AM – 6:30 PM";

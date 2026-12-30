@@ -8,7 +8,7 @@ import { ArrowUp } from "lucide-react";
 /* -------------------------------------------------------------------------- */
 
 // WhatsApp number with country code, digits only (no +, spaces or dashes). Example: India 91 + number.
-const WHATSAPP_NUMBER = "919000000000";
+const WHATSAPP_NUMBER = "971505154117";
 const WHATSAPP_MESSAGE = "Hi! I'd like to know more about your travel services.";
 const SHOW_TOP_BUTTON_AFTER = 300; // px scrolled before the up arrow appears
 
